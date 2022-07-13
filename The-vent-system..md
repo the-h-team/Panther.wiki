@@ -84,11 +84,11 @@ LabyrinthProvider.getInstance().getEventMap().subscribe(Plugin plugin, Object li
 Sample registration of two listeners
 ```JAVA
 // #finish automatically registers the listener
-Vent.Subscription.Builder.target(DefaultEvent.Join.class).assign(Vent.Priority.HIGH).from(Plugin plugin).use((event, subscription) -> {}).finish();
+Vent.Subscription.Builder.of(DefaultEvent.Join.class).next(Vent.Priority.HIGH).next(Host host).next((event, subscription) -> {}).build();
 
 // Or you just can register it manually after manipulating it
-Subscription<DefaultEvent.Join> sub = new Vent.Subscription(DefaultEvent.Join.class, Plugin plugin, Vent.Priority.HIGH, (event, subscription) -> {});
-LabyrinthProvider.getInstance().getEventMap().subscribe(sub);
+Subscription<DefaultEvent.Join> sub = new Vent.Subscription(DefaultEvent.Join.class, Host host, Vent.Priority.HIGH, (event, subscription) -> {});
+VentMap.getInstance().subscribe(sub);
 
 ```
 

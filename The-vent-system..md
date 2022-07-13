@@ -78,7 +78,7 @@ You either can either use classes that hold the methods and register one or mult
 ##### Using objects and methods
 You need to register a listener instance     to the Vent service.
 ```JAVA
-LabyrinthProvider.getInstance().getEventMap().subscribe(Plugin plugin, Object listener);
+VentMap.getInstance().subscribe(Host host, Object listener);
 ```
 ##### Using Subscriptions
 Sample registration of two listeners
